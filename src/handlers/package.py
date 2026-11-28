@@ -327,7 +327,7 @@ class PackageHandler(BaseHandler):
 class GetPackageHandler(BaseHandler):
 
     def _validate_zip(self, file_id=None):
-        if re.match('[A-Za-z0-9-]+', file_id) == None:
+        if not file_id or re.match(r'^[A-Za-z0-9-]+$', file_id) is None:
             raise tornado.web.HTTPError(404)
 
         zippath = os.path.join(options.zips_dir, '%s.zip' % file_id)
