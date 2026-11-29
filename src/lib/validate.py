@@ -46,7 +46,7 @@ class FormValidator(BaseHandler):
                     return 'checked="checked"'
             elif value:
                 return 'checked="checked"'
-        elif in_type is 'select':
+        elif in_type == 'select':
             if self.fields[field_name] == val:
                 return 'selected="selected"'
         return ''
@@ -81,9 +81,9 @@ class FormValidator(BaseHandler):
         if not self._validation_rules:
             self._validation_rules = {
                 'required': re.compile('.+'),
-                'float': re.compile('\d+(\.\d+)?'),
-                'plain_string': re.compile('[a-zA-Z0-9 _-]'),  # @todo unicode chars?
-                'segment': re.compile('[a-z0-9_]+'),  # shortname needs to be a valid url segment, feel free to rename this
+                'float': re.compile(r'^\d+(\.\d+)?$'),
+                'plain_string': re.compile(r'^[a-zA-Z0-9 _-]+$'),  # @todo unicode chars?
+                'segment': re.compile(r'^[a-z0-9_]+$'),  # shortname needs to be a valid url segment, feel free to rename this
                 'url': re.compile(r'^(?:http|ftp)s?://'  # http:// or https://
                                   r'(?:(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+(?:[A-Z]{2,6}\.?|[A-Z0-9-]{2,}\.?)|'  # domain...
                                   r'localhost|'  # localhost...
